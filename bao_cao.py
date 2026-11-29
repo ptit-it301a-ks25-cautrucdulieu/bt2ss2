@@ -1,63 +1,45 @@
-"""Báo cáo doanh thu cuối ngày của gian hàng trên Shopee, có đếm số bước.
-
-Sinh viên thực hiện: Đỗ Hoàng Sơn
-Mã sinh viên: PTIT-HCM-066
-Lớp: IT301A-KS25 - Cấu trúc dữ liệu & Giải thuật
-"""
-
+"""Báo cáo doanh thu cuối ngày của gian hàng trên Shopee, có đếm số bước."""
 
 def total_revenue(orders):
-    """Tính tổng tiền các đơn hàng và đếm số bước thực thi.
-    Trả về bộ (tổng tiền, số bước).
-    Mỗi dòng lệnh thực thi tính là 1 bước: 1 bước khởi tạo + n bước cộng tiền + 1 bước return.
-    """
-    steps = 1            # total = 0
+    # Tổng tiền các đơn; trả về (tổng tiền, số bước)
+    steps = 1  # khởi tạo total = 0
     total = 0
     for order in orders:
         total += order["amount"]
-        steps += 1       # Dòng cộng tiền chạy n lần
-    steps += 1           # return
+        steps += 1
+    steps += 1  # return
     return total, steps
 
-
 def count_big_orders(orders, threshold):
-    """Đếm đơn hàng có giá trị từ threshold trở lên và đếm số bước thực thi.
-    Trả về bộ (số đơn, số bước).
-    Dòng if chạy ở mọi lượt lặp (n bước).
-    Dòng count += 1 chỉ chạy khi điều kiện đúng (k bước).
-    """
-    steps = 1            # count = 0
+    # Đếm đơn có giá trị từ threshold trở lên; trả về (số đơn, số bước)
+    steps = 1  # khởi tạo count = 0
     count = 0
     for order in orders:
-        steps += 1       # Dòng if chạy ở mọi lượt
+        steps += 1  # dòng if luôn chạy ở mọi lượt lặp
         if order["amount"] >= threshold:
             count += 1
-            steps += 1   # Dòng tăng biến đếm khi điều kiện đúng
-    steps += 1           # return
+            steps += 1
+    steps += 1  # return
     return count, steps
 
-
-# Big-O thời gian của hai hàm ở dạng đã rút gọn chuẩn
 COMPLEXITY = {
     "total_revenue": "O(n)",
     "count_big_orders": "O(n)",
 }
 
+orders = [
+    {"code": "DH2001", "amount": 120000},
+    {"code": "DH2002", "amount": 560000},
+    {"code": "DH2003", "amount": 500000},
+    {"code": "DH2004", "amount": 89000},
+    {"code": "DH2005", "amount": 1250000},
+]
+print("Tổng doanh thu:", total_revenue(orders))
+print("Đơn từ 500.000đ:", count_big_orders(orders, 500000))
 
-if __name__ == "__main__":
-    orders = [
-        {"code": "DH2001", "amount": 120000},
-        {"code": "DH2002", "amount": 560000},
-        {"code": "DH2003", "amount": 500000},
-        {"code": "DH2004", "amount": 89000},
-        {"code": "DH2005", "amount": 1250000},
-    ]
-    print("Tổng doanh thu:", total_revenue(orders))
-    print("Đơn từ 500.000đ:", count_big_orders(orders, 500000))
-
-    small = [{"code": "DH", "amount": 100000}] * 1000
-    big = [{"code": "DH", "amount": 600000}] * 1000
-    print("1.000 đơn, tổng doanh thu:", total_revenue(small)[1], "bước")
-    print("1.000 đơn nhỏ, đếm đơn lớn:", count_big_orders(small, 500000)[1], "bước")
-    print("1.000 đơn lớn, đếm đơn lớn:", count_big_orders(big, 500000)[1], "bước")
-    print("Big-O:", COMPLEXITY)
+small = [{"code": "DH", "amount": 100000}] * 1000
+big = [{"code": "DH", "amount": 600000}] * 1000
+print("1.000 đơn, tổng doanh thu:", total_revenue(small)[1], "bước")
+print("1.000 đơn nhỏ, đếm đơn lớn:", count_big_orders(small, 500000)[1], "bước")
+print("1.000 đơn lớn, đếm đơn lớn:", count_big_orders(big, 500000)[1], "bước")
+print("Big-O:", COMPLEXITY)
